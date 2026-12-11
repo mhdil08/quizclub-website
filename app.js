@@ -61,7 +61,7 @@ function kop(titel) {
   return '<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><title>' + titel +
     '</title><link rel="stylesheet" href="/style.css">' +
     '<link rel="stylesheet" href="/winter.css"></head><body>' +
-    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a></nav>';
+    '<nav><a href="/">Laatste quizavond</a> <a href="/archief">Archief</a> <a href="/quiz">Quiz</a></nav>';
 }
 
 function voet() {
@@ -133,6 +133,23 @@ const server = http.createServer(function (req, res) {
     res.end(html);
   } else if (url.pathname == '/quiz/scores' && req.method == 'POST') {
     ontvangScores(req, res);
+  } else if (url.pathname == '/quiz') {
+    // de pagina zelf maakt public/quiz-pagina.js; hier staat geen tekst van spelers
+    let html = kop('Quiz');
+    html += '<h1>Quiz</h1><div id="quiz"><p>De quiz wordt geladen...</p></div>';
+    html += '<script type="module" src="/quiz-pagina.js"></script>';
+    html += voet();
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end(html);
+  } else if (url.pathname == '/quiz.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+    res.end(fs.readFileSync('quiz.js'));
+  } else if (url.pathname == '/quiz-pagina.js') {
+    res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
+    res.end(fs.readFileSync('public/quiz-pagina.js'));
+  } else if (url.pathname == '/vragen.json') {
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(fs.readFileSync('data/vragen.json'));
   } else if (url.pathname == '/admin/publiceer') {
     console.log('publiceren');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -149,5 +166,6 @@ const server = http.createServer(function (req, res) {
   }
 });
 
-server.listen(3000);
+// alleen op deze computer bereikbaar (127.0.0.1), niet vanaf het netwerk
+server.listen(3000, '127.0.0.1');
 console.log('server draait op http://localhost:3000');

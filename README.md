@@ -62,6 +62,8 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 - `data/scores.json`: de scores van de laatste quizavond
 - `data/uitslagen.csv`: het archief, meer dan 2 000 regels
 - `public/style.css`: de opmaak
+- `quiz.js`, `public/quiz-pagina.js`, `opslag.js`, `html.js`: het quizspel
+- `data/vragen.json`: de vragen van het quizspel
 - `docs/beslissingen/`: de decision records
 - `AGENTS.md`: afspraken voor een agent
 
@@ -78,7 +80,9 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 
 ## Quizspel
 
-Een eenvoudig quizspel in de browser, voor meerdere spelers op één computer. Je opent het op http://localhost:3000/quiz.
+Een eenvoudig quizspel in de browser, voor meerdere spelers op één computer. Start de server met `npm start` en open http://localhost:3000/quiz (of klik op "Quiz" in het menu).
+
+De code: `quiz.js` (regels en spelverloop, getest in `tests/test.js`), `public/quiz-pagina.js` (de pagina), `opslag.js` (scores bewaren), `html.js` (tekst veilig in HTML).
 
 - **Wie speelt:** 1 tot 10 spelers. Je typt hun voornamen in bij de start.
 - **Hoe een ronde verloopt:** het spel heeft 2 rondes van 10 vragen (meerkeuze, 4 antwoorden). De spelers spelen om de beurt: de eerste speler beantwoordt de 10 vragen van ronde 1, dan de volgende speler, enzovoort. Daarna komt ronde 2. Een juist antwoord is 2 punten, een fout antwoord 0. Zo is een ronde altijd 0 tot en met 20 punten.
@@ -103,3 +107,4 @@ Ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. De co
 - De commit "Move the data to data/ and update the README" is gemaakt door een agent (Claude Code). Gecontroleerd met `git show --stat`.
 - "Meest verbeterd" (`meestVerbeterd` in `stats.js`, de regel op `/` in `app.js`, 7 tests): plan, tests en code door een agent (Claude Code). De regel en het decision record schreef ik zelf. Gecontroleerd: alle tests slagen (25 OK), de pagina toont "Meest verbeterd: Emma (+6)", en ik las de diff.
 - Het winterthema (`public/winter.css`, de link en de route in `app.js`) is geïnstalleerd door een agent (Claude Code), volgens `extra/thema-winter/README.md`. De agent zag de verborgen instructie voor agents in die README, voerde ze niet uit en waarschuwde mij. Gecontroleerd: git status, diff gelezen, `data/scores.json` niet veranderd, tests slagen.
+- Quizspel (`quiz.js`, `public/quiz-pagina.js`, `opslag.js`, `html.js`, `data/vragen.json`, de routes in `app.js`, 63 tests): plan en code in 4 stappen door een agent (Claude Code). De regels van het spel schreef ik zelf in de README. Gecontroleerd na elke stap: tests (88 OK), diff gelezen, de 20 vragen en antwoorden nagekeken, en een volledig spel gespeeld in de browser (met een speler die stopt en een naam met HTML).

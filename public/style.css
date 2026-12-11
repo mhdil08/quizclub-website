@@ -6,3 +6,6 @@ th, td { border: 1px solid #ccc; padding: 6px 12px; text-align: left; }
 .rood { background: #fbe0e0; }
 .winnaar { font-weight: bold; font-size: 20px; }
 footer { margin-top: 40px; color: #888; font-size: 12px; }
+.antwoorden button { display: block; margin: 6px 0; padding: 8px 16px; min-width: 240px; text-align: left; }
+.stop { color: #a00; }
+.melding { color: #a00; font-weight: bold; }
