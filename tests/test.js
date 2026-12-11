@@ -1,7 +1,9 @@
-// tests voor stats.js, zonder test framework
+// tests voor stats.js en quiz.js, zonder test framework
 // de verwachte waarden komen uit de regels van de quiz in README.md
 // uitvoeren: node tests/test.js
+import fs from 'fs';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from '../stats.js';
+import { controleerNamen, rondeScore, controleerScores } from '../quiz.js';
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -109,6 +111,53 @@ let lijst10 = [
   { naam: 'A', r1: 10, r2: 11 },      // +1
 ];
 check('meest verbeterd met gemiste ronde 2', meestVerbeterd(lijst10).speler.naam, 'A');
+
+// ---- quizspel (README.md, "Quizspel") ----
+
+// een juist antwoord is 2 punten, een fout antwoord 0
+let tienVragen = [];
+for (let i = 0; i < 10; i++) tienVragen.push({ vraag: 'v' + i, antwoorden: ['a', 'b', 'c', 'd'], juist: i % 4 });
+let alleJuist = tienVragen.map(v => v.juist);
+let alleFout = tienVragen.map(v => (v.juist + 1) % 4);
+let zevenJuist = alleJuist.slice(0, 7).concat(alleFout.slice(7));
+check('ronde: 10 juist = 20', rondeScore(alleJuist, tienVragen), 20);
+check('ronde: 0 juist = 0', rondeScore(alleFout, tienVragen), 0);
+check('ronde: 7 juist = 14', rondeScore(zevenJuist, tienVragen), 14);
+
+// namen: 1 tot 10 spelers, geen lege naam, geen twee keer dezelfde naam
+check('namen: 1 speler is goed', controleerNamen(['Sara']), null);
+check('namen: 10 spelers is goed', controleerNamen(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']), null);
+check('namen: geen enkele speler geeft een melding', controleerNamen([]) !== null, true);
+check('namen: 11 spelers geeft een melding', controleerNamen(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K']) !== null, true);
+check('namen: lege naam geeft een melding', controleerNamen(['Sara', '']) !== null, true);
+check('namen: alleen spaties geeft een melding', controleerNamen(['Sara', '   ']) !== null, true);
+check('namen: twee keer dezelfde naam geeft een melding', controleerNamen(['Sara', 'Milan', 'Sara']) !== null, true);
+check('namen: Sara en sara is dezelfde naam', controleerNamen(['Sara', 'sara']) !== null, true);
+check('namen: spaties tellen niet mee', controleerNamen(['Sara', ' Sara ']) !== null, true);
+
+// scores voor de server: gehele getallen van 0 tot en met 20, of null; minstens 1 speler
+check('scores: 0, 20 en null zijn goed', controleerScores([{ naam: 'A', r1: 0, r2: 20 }, { naam: 'B', r1: 14, r2: null }]), null);
+check('scores: geen enkele speler is fout', controleerScores([]) !== null, true);
+check('scores: 21 is fout', controleerScores([{ naam: 'A', r1: 21, r2: 10 }]) !== null, true);
+check('scores: -1 is fout', controleerScores([{ naam: 'A', r1: 10, r2: -1 }]) !== null, true);
+check('scores: 12.5 is fout', controleerScores([{ naam: 'A', r1: 12.5, r2: 10 }]) !== null, true);
+check('scores: tekst "12" is fout', controleerScores([{ naam: 'A', r1: '12', r2: 10 }]) !== null, true);
+check('scores: ontbrekende ronde is fout', controleerScores([{ naam: 'A', r1: 10 }]) !== null, true);
+
+// data/vragen.json: 2 rondes van 10 vragen, elk 4 antwoorden en een geldig juist antwoord
+let vragen = JSON.parse(fs.readFileSync(new URL('../data/vragen.json', import.meta.url), 'utf8'));
+check('vragen.json: 2 rondes', vragen.rondes.length, 2);
+for (let r = 0; r < vragen.rondes.length; r++) {
+  let ronde = vragen.rondes[r];
+  check('vragen.json: ronde ' + (r + 1) + ' heeft 10 vragen', ronde.length, 10);
+  let fouten = 0;
+  for (let v of ronde) {
+    let goed = typeof v.vraag == 'string' && v.vraag != '' && Array.isArray(v.antwoorden) &&
+      v.antwoorden.length == 4 && Number.isInteger(v.juist) && v.juist >= 0 && v.juist <= 3;
+    if (!goed) fouten++;
+  }
+  check('vragen.json: ronde ' + (r + 1) + ' elke vraag 4 antwoorden en een juist antwoord', fouten, 0);
+}
 
 console.log('');
 console.log(geslaagd + ' OK, ' + mislukt + ' FOUT');

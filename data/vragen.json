@@ -1,0 +1,28 @@
+{
+  "rondes": [
+    [
+      { "vraag": "Wat is de hoofdstad van België?", "antwoorden": ["Antwerpen", "Brussel", "Gent", "Luik"], "juist": 1 },
+      { "vraag": "Hoeveel poten heeft een spin?", "antwoorden": ["6", "8", "10", "4"], "juist": 1 },
+      { "vraag": "Welke kleur krijg je als je blauw en geel mengt?", "antwoorden": ["Groen", "Paars", "Oranje", "Bruin"], "juist": 0 },
+      { "vraag": "Hoeveel dagen heeft een schrikkeljaar?", "antwoorden": ["364", "365", "366", "367"], "juist": 2 },
+      { "vraag": "Welke planeet staat het dichtst bij de zon?", "antwoorden": ["Venus", "Aarde", "Mars", "Mercurius"], "juist": 3 },
+      { "vraag": "Hoeveel is 7 maal 8?", "antwoorden": ["54", "56", "58", "64"], "juist": 1 },
+      { "vraag": "Wat is de grootste oceaan op aarde?", "antwoorden": ["Atlantische Oceaan", "Indische Oceaan", "Stille Oceaan", "Noordelijke IJszee"], "juist": 2 },
+      { "vraag": "In welk land staat de Eiffeltoren?", "antwoorden": ["Frankrijk", "Italië", "Spanje", "Duitsland"], "juist": 0 },
+      { "vraag": "Hoeveel minuten zitten er in een uur?", "antwoorden": ["30", "100", "60", "45"], "juist": 2 },
+      { "vraag": "Welk dier is het grootste landdier?", "antwoorden": ["Giraf", "Neushoorn", "Nijlpaard", "Olifant"], "juist": 3 }
+    ],
+    [
+      { "vraag": "Hoeveel continenten zijn er (volgens de meest gebruikte telling)?", "antwoorden": ["5", "6", "7", "8"], "juist": 2 },
+      { "vraag": "Wat is het chemische symbool van water?", "antwoorden": ["H2O", "CO2", "O2", "NaCl"], "juist": 0 },
+      { "vraag": "Hoeveel spelers van één ploeg staan er bij voetbal op het veld?", "antwoorden": ["9", "10", "11", "12"], "juist": 2 },
+      { "vraag": "Welke taal spreekt men in Brazilië vooral?", "antwoorden": ["Spaans", "Portugees", "Frans", "Engels"], "juist": 1 },
+      { "vraag": "Hoeveel zijden heeft een zeshoek?", "antwoorden": ["5", "6", "7", "8"], "juist": 1 },
+      { "vraag": "Wat is de hoofdstad van Nederland?", "antwoorden": ["Rotterdam", "Den Haag", "Utrecht", "Amsterdam"], "juist": 3 },
+      { "vraag": "Bij hoeveel graden Celsius kookt water (op zeeniveau)?", "antwoorden": ["90", "100", "110", "120"], "juist": 1 },
+      { "vraag": "Welk orgaan pompt het bloed door je lichaam?", "antwoorden": ["Het hart", "De longen", "De lever", "De nieren"], "juist": 0 },
+      { "vraag": "Hoeveel maanden hebben 31 dagen?", "antwoorden": ["5", "6", "7", "8"], "juist": 2 },
+      { "vraag": "Welke kleur heeft een rijpe banaan meestal?", "antwoorden": ["Rood", "Groen", "Blauw", "Geel"], "juist": 3 }
+    ]
+  ]
+}
