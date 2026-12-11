@@ -3,7 +3,7 @@
 // uitvoeren: node tests/test.js
 import fs from 'fs';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from '../stats.js';
-import { controleerNamen, rondeScore, controleerScores } from '../quiz.js';
+import { controleerNamen, rondeScore, controleerScores, nieuwSpel, huidigeVraag, beantwoord, spelerStopt, uitslag } from '../quiz.js';
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -158,6 +158,84 @@ for (let r = 0; r < vragen.rondes.length; r++) {
   }
   check('vragen.json: ronde ' + (r + 1) + ' elke vraag 4 antwoorden en een juist antwoord', fouten, 0);
 }
+
+// ---- spelverloop (README.md, "Quizspel") ----
+// eigen testvragen: 2 rondes van 10, het juiste antwoord is altijd 0
+let testRondes = [tienVragen.map(v => ({ ...v, juist: 0 })), tienVragen.map(v => ({ ...v, juist: 0 }))];
+
+// een speler beantwoordt een hele ronde: aantalJuist keer antwoord 0, de rest antwoord 1
+function speelRonde(spel, aantalJuist) {
+  for (let i = 0; i < 10; i++) beantwoord(spel, i < aantalJuist ? 0 : 1);
+}
+
+// om de beurt: na 10 antwoorden is de volgende speler aan de beurt
+let spel1 = nieuwSpel(['Amira', 'Jonas'], testRondes);
+check('start: eerste speler, ronde 1, vraag 1', huidigeVraag(spel1).naam + ' ' + huidigeVraag(spel1).ronde + ' ' + huidigeVraag(spel1).nummer, 'Amira 1 1');
+for (let i = 0; i < 9; i++) beantwoord(spel1, 0);
+check('na 9 antwoorden nog dezelfde speler, vraag 10', huidigeVraag(spel1).naam + ' ' + huidigeVraag(spel1).nummer, 'Amira 10');
+beantwoord(spel1, 0);
+check('na 10 antwoorden de volgende speler, vraag 1', huidigeVraag(spel1).naam + ' ' + huidigeVraag(spel1).nummer, 'Jonas 1');
+check('na een volledige ronde staat de score: 10 juist = 20', spel1.spelers[0].r1, 20);
+
+// na de laatste speler komt ronde 2, na ronde 2 is het spel klaar
+speelRonde(spel1, 3); // Jonas ronde 1: 6
+check('na de laatste speler: ronde 2 met de eerste speler', huidigeVraag(spel1).naam + ' ' + huidigeVraag(spel1).ronde, 'Amira 2');
+speelRonde(spel1, 5); // Amira ronde 2: 10
+check('ronde 2: daarna de tweede speler', huidigeVraag(spel1).naam + ' ' + huidigeVraag(spel1).ronde, 'Jonas 2');
+speelRonde(spel1, 10); // Jonas ronde 2: 20
+check('na ronde 2 is het spel klaar', spel1.klaar, true);
+check('na ronde 2 geen vraag meer', huidigeVraag(spel1), null);
+check('uitslag na een volledig spel', JSON.stringify(uitslag(spel1)),
+  JSON.stringify([{ naam: 'Amira', r1: 20, r2: 10 }, { naam: 'Jonas', r1: 6, r2: 20 }]));
+
+// namen: spaties vooraan en achteraan vallen weg; foute namen: het spel start niet
+check('namen zonder spaties in de uitslag', uitslag(nieuwSpel([' Sara '], testRondes))[0].naam, 'Sara');
+let startFout = null;
+try { nieuwSpel(['Sara', 'sara'], testRondes); } catch (e) { startFout = e.message; }
+check('dezelfde naam twee keer: het spel start niet', startFout !== null, true);
+startFout = null;
+try { nieuwSpel([], testRondes); } catch (e) { startFout = e.message; }
+check('geen enkele speler: het spel start niet', startFout !== null, true);
+
+// speler stopt halverwege ronde 1: r1 en r2 null, en hij wordt overgeslagen
+let spel2 = nieuwSpel(['A', 'B', 'C'], testRondes);
+speelRonde(spel2, 4);           // A ronde 1: 8
+for (let i = 0; i < 5; i++) beantwoord(spel2, 0);
+spelerStopt(spel2);             // B stopt na 5 vragen
+check('speler stopt: de volgende speler is aan de beurt', huidigeVraag(spel2).naam + ' ' + huidigeVraag(spel2).nummer, 'C 1');
+speelRonde(spel2, 6);           // C ronde 1: 12
+check('ronde 2 begint met de eerste speler', huidigeVraag(spel2).naam, 'A');
+speelRonde(spel2, 7);           // A ronde 2: 14
+check('ronde 2: wie stopte wordt overgeslagen', huidigeVraag(spel2).naam, 'C');
+speelRonde(spel2, 8);           // C ronde 2: 16
+check('spel klaar zonder de gestopte speler', spel2.klaar, true);
+check('stopt in ronde 1: r1 en r2 null', JSON.stringify(uitslag(spel2)[1]), JSON.stringify({ naam: 'B', r1: null, r2: null }));
+check('uitslag met gestopte speler (volgorde van de start)', JSON.stringify(uitslag(spel2)),
+  JSON.stringify([{ naam: 'A', r1: 8, r2: 14 }, { naam: 'B', r1: null, r2: null }, { naam: 'C', r1: 12, r2: 16 }]));
+
+// speler stopt in ronde 2: ronde 1 blijft staan, ronde 2 is null
+let spel3 = nieuwSpel(['A', 'B'], testRondes);
+speelRonde(spel3, 9);           // A ronde 1: 18
+speelRonde(spel3, 5);           // B ronde 1: 10
+for (let i = 0; i < 3; i++) beantwoord(spel3, 0);
+spelerStopt(spel3);             // A stopt in ronde 2
+check('stopt in ronde 2: de volgende speler', huidigeVraag(spel3).naam + ' ' + huidigeVraag(spel3).ronde, 'B 2');
+speelRonde(spel3, 6);           // B ronde 2: 12
+check('stopt in ronde 2: r1 blijft, r2 null', JSON.stringify(uitslag(spel3)[0]), JSON.stringify({ naam: 'A', r1: 18, r2: null }));
+check('stopt in ronde 2: gemiste ronde telt als 0 in het totaal', getTot(uitslag(spel3)[0]), 18);
+check('stopt in ronde 2: de uitslag is geldig voor de server', controleerScores(uitslag(spel3)), null);
+
+// iedereen stopt: het spel is klaar
+let spel4 = nieuwSpel(['A'], testRondes);
+spelerStopt(spel4);
+check('enige speler stopt: spel klaar', spel4.klaar, true);
+check('enige speler stopt: r1 en r2 null', JSON.stringify(uitslag(spel4)), JSON.stringify([{ naam: 'A', r1: null, r2: null }]));
+
+// gelijke stand: de regels van het scorebord (hoogste ronde 2, dan de eerste in de lijst)
+let spel5 = nieuwSpel(['A', 'B', 'C'], testRondes);
+speelRonde(spel5, 9); speelRonde(spel5, 6); speelRonde(spel5, 6);   // ronde 1: 18, 12, 12
+speelRonde(spel5, 6); speelRonde(spel5, 9); speelRonde(spel5, 9);   // ronde 2: 12, 18, 18
+check('gelijke stand: hoogste ronde 2 wint, dan de eerste in de lijst', winnaar(uitslag(spel5)).naam, 'B');
 
 console.log('');
 console.log(geslaagd + ' OK, ' + mislukt + ' FOUT');
