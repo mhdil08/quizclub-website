@@ -1,0 +1,29 @@
+{
+  "bron": "Wikipedia, \"Atomium\", https://nl.wikipedia.org/wiki/Atomium (geraadpleegd op 11 december 2026). Licentie: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Ingekort: alleen de inleiding en het deel Geschiedenis.",
+  "rondes": [
+    [
+      { "vraag": "In welk park in Brussel staat het Atomium?", "antwoorden": ["Warandepark", "Heizelpark", "Jubelpark", "Josaphatpark"], "juist": 1 },
+      { "vraag": "In welk jaar werd het Atomium opgeleverd?", "antwoorden": ["1950", "1962", "1958", "1975"], "juist": 2 },
+      { "vraag": "Uit hoeveel bollen bestaat het Atomium?", "antwoorden": ["Zes", "Zeven", "Acht", "Negen"], "juist": 3 },
+      { "vraag": "Welke diameter heeft elke bol?", "antwoorden": ["18 meter", "12 meter", "25 meter", "30 meter"], "juist": 0 },
+      { "vraag": "Welke ingenieur ontwierp het Atomium?", "antwoorden": ["Victor Horta", "André Waterkeyn", "Henry van de Velde", "Paul Hankar"], "juist": 1 },
+      { "vraag": "Hoeveel bollen zijn toegankelijk voor het publiek?", "antwoorden": ["Drie", "Vier", "Vijf", "Zes"], "juist": 2 },
+      { "vraag": "Wat vind je in de bovenste bol?", "antwoorden": ["Een museum", "Een bioscoop", "Een hotel", "Een restaurant"], "juist": 3 },
+      { "vraag": "De kristalstructuur van welk metaal stelt het Atomium voor?", "antwoorden": ["IJzer", "Koper", "Goud", "Zilver"], "juist": 0 },
+      { "vraag": "Hoeveel maal is de kristalstructuur vergroot?", "antwoorden": ["165 miljoen", "165 miljard", "16 miljard", "1 miljard"], "juist": 1 },
+      { "vraag": "De naam Atomium voegt 'atoom' samen met welk woord?", "antwoorden": ["Atmosfeer", "Museum", "Aluminium", "Universum"], "juist": 2 }
+    ],
+    [
+      { "vraag": "Hoe lang zou het gebouw volgens het oorspronkelijke plan maximaal blijven staan?", "antwoorden": ["Zes maanden", "Tien jaar", "Een jaar", "Vijftig jaar"], "juist": 0 },
+      { "vraag": "Met welk materiaal is het Atomium sinds de restauratie van 2004 bekleed?", "antwoorden": ["Glas", "Koper", "Hout", "Roestvast staal"], "juist": 3 },
+      { "vraag": "Hoeveel kostte de renovatie?", "antwoorden": ["6 miljoen euro", "16 miljoen euro", "26 miljoen euro", "62 miljoen euro"], "juist": 2 },
+      { "vraag": "Wie heropende het Atomium officieel op 14 februari 2006?", "antwoorden": ["Koning Albert", "Prins Filip", "Prinses Mathilde", "Koning Boudewijn"], "juist": 1 },
+      { "vraag": "Welke herdenkingsmunt werd voor de heropening uitgegeven?", "antwoorden": ["1 euro", "2 euro", "5 euro", "10 euro"], "juist": 1 },
+      { "vraag": "Welke verlichting zit in de staalplaten op de meridianen van de bollen?", "antwoorden": ["Ledverlichting", "Neonverlichting", "Gasverlichting", "Kaarslicht"], "juist": 0 },
+      { "vraag": "Wat symboliseert het na elkaar knipperen van de lichten op een meridiaan?", "antwoorden": ["Een vallende ster", "De draaiing van de aarde", "Een hartslag", "Het traject van een elektron rond zijn kern"], "juist": 3 },
+      { "vraag": "Wat plaatste men op 11 april 2008 op de bovenste bol?", "antwoorden": ["Een kerstboom", "Een klok", "Een Belgische driekleur", "Een antenne"], "juist": 2 },
+      { "vraag": "Waaruit was het Paviljoen van het tijdelijke Geluk opgetrokken?", "antwoorden": ["Bierkratten", "Houten paletten", "Plastic flessen", "Kartonnen dozen"], "juist": 0 },
+      { "vraag": "Wie financierde twee derde van de renovatie?", "antwoorden": ["Brussel", "De vzw Atomium", "De Europese Unie", "De Belgische overheid"], "juist": 3 }
+    ]
+  ]
+}
