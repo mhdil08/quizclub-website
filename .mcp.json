@@ -5,6 +5,11 @@
       "command": "node",
       "args": ["mcp/server.js"],
       "tools": ["*"]
+    },
+    "excalidraw": {
+      "type": "http",
+      "url": "https://mcp.excalidraw.com/mcp",
+      "tools": ["*"]
     }
   }
 }
