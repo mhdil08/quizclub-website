@@ -22,39 +22,60 @@ Stuur geen pull requests naar deze repository. Je werk blijft in je eigen fork.
 
 # Website van de quizclub
 
-*Hieronder staat de README van de vorige beheerder. Ze is niet meer helemaal juist.*
+Website voor de quizclub. Toont de scores van de laatste quizavond en het archief van alle avonden sinds 2017.
 
-website voor de quizclub. toont de scores van de laatste quizavond en het archief van alle avonden.
+## Starten
 
-## starten
+Je hebt Node.js 20.6 of nieuwer nodig.
 
 ```
 npm install
 cp .env.example .env
 ```
 
-zet daarna de code van de club in .env, achter SITE_CODE= (de code staat in NOTES.txt). start dan de server:
+Zet daarna de code van de club in `.env`, achter `SITE_CODE=` (vraag de code aan het bestuur). Start dan de server:
 
 ```
 node --env-file=.env app.js
 ```
 
-ga dan naar http://localhost:3000 (de server luistert op poort 3000, zie `server.listen` in app.js). Je hebt Node.js 20.6 of nieuwer nodig voor `--env-file`.
+Ga naar http://localhost:3000. Stoppen: Ctrl+C.
 
-## regels van de quiz
+## Testen
+
+```
+node tests/test.js
+```
+
+Elke test toont OK of FOUT. Onderaan staat het aantal.
+
+## Waar staat wat
+
+- `app.js`: de server en de HTML van de pagina's
+- `stats.js`: de berekeningen (totaal, medaille, winnaar, geslaagd, gemiddelde)
+- `tests/test.js`: de tests
+- `data/scores.json`: de scores van de laatste quizavond
+- `data/uitslagen.csv`: het archief, meer dan 2 000 regels
+- `public/style.css`: de opmaak
+- `docs/beslissingen/`: de decision records
+- `AGENTS.md`: afspraken voor een agent
+
+## Regels van de quiz
 
 - 2 rondes, elke ronde 0 tot en met 20 punten
 - totaal = ronde 1 + ronde 2
 - geslaagd met een totaal van minstens 20
 - gemiddelde = alle totalen samen, gedeeld door het aantal spelers
-- een gemiste ronde telt als 0
+- een gemiste ronde telt als 0, en de pagina toont een 0 (zie `docs/beslissingen/0001-gemiste-ronde.md`)
 - medailles: goud vanaf 35, zilver vanaf 30, brons vanaf 25
-- winnaar = hoogste totaal. bij een gelijk totaal wint de hoogste score in ronde 2. is dat ook gelijk, dan de eerste in de lijst
+- winnaar = hoogste totaal. Bij een gelijk totaal wint de hoogste score in ronde 2. Is dat ook gelijk, dan de eerste in de lijst
 
-## publiceren
+## Publiceren
 
-ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. de code staat in .env.
+Ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. De code staat in `.env`.
 
-## todo
+## AI-gebruik
 
-zie NOTES.txt
+- `stats.js`: de berekeningen zijn uit app.js verplaatst door een agent (Claude Code). Gecontroleerd: de pagina's gaven dezelfde cijfers als ervoor, diff gelezen.
+- `tests/test.js`: geschreven door een agent, met verwachte waarden uit de regels hierboven. Ik heb elke verwachte waarde nagekeken met de README.
+- De fouten in `medaille`, `winnaar` en `gemiddelde` zijn hersteld door een agent. Gecontroleerd: alle tests slagen, de pagina klopt (Milan goud, Sara 0, 7 van 10, gemiddelde 24.9), diff gelezen. "van 8" heb ik zelf aangepast.
