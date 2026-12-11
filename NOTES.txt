@@ -2,7 +2,6 @@ notities (niet weggooien)
 
 - medailles kloppen soms niet??
 - sara miste ronde 2 en nu staat er iets raars
-- code voor de website van de club: qc-2026-verzonnen-7f3a9c (niet doorgeven!!)
 - ooit tests schrijven
 - confetti gevonden in het project feestregen, werkt super!! gekopieerd naar lib/
 - archief pagina is traag, leest elke keer het hele bestand

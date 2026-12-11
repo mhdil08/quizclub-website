@@ -29,25 +29,28 @@ Website voor de quizclub. Toont de scores van de laatste quizavond en het archie
 Je hebt Node.js 20.6 of nieuwer nodig.
 
 ```
-npm install
 cp .env.example .env
 ```
+
+Het project heeft geen packages nodig: `npm install` is niet nodig.
 
 Zet daarna de code van de club in `.env`, achter `SITE_CODE=` (vraag de code aan het bestuur). Start dan de server:
 
 ```
-node --env-file=.env app.js
+npm start
 ```
 
-Ga naar http://localhost:3000. Stoppen: Ctrl+C.
+(of `node --env-file=.env app.js`)
 
-`npm start` werkt nog niet: het script verwijst naar `start.js`, dat niet bestaat.
+Ga naar http://localhost:3000. Stoppen: Ctrl+C.
 
 ## Testen
 
 ```
 node tests/test.js
 ```
+
+(of `npm test`)
 
 Elke test toont OK of FOUT. Onderaan staat het aantal.
 
