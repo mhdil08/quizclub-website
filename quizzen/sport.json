@@ -1,0 +1,28 @@
+{
+  "rondes": [
+    [
+      { "vraag": "Hoeveel spelers van één ploeg staan er bij basketbal op het veld?", "antwoorden": ["4", "5", "6", "7"], "juist": 1 },
+      { "vraag": "Waarmee sla je de bal bij tennis?", "antwoorden": ["Een knuppel", "Een stick", "Een racket", "Een golfclub"], "juist": 2 },
+      { "vraag": "Om de hoeveel jaar worden de Olympische Zomerspelen gehouden?", "antwoorden": ["Elk jaar", "Om de 2 jaar", "Om de 3 jaar", "Om de 4 jaar"], "juist": 3 },
+      { "vraag": "Hoeveel ringen staan er in het logo van de Olympische Spelen?", "antwoorden": ["4", "5", "6", "7"], "juist": 1 },
+      { "vraag": "Welke kleur heeft de trui van de leider in het algemeen klassement van de Tour de France?", "antwoorden": ["Geel", "Groen", "Roze", "Rood"], "juist": 0 },
+      { "vraag": "In welke sport gebruik je een shuttle?", "antwoorden": ["Tennis", "Badminton", "Squash", "Tafeltennis"], "juist": 1 },
+      { "vraag": "Hoe lang is een marathon?", "antwoorden": ["21,1 km", "30 km", "42,195 km", "50 km"], "juist": 2 },
+      { "vraag": "In welk spel kan je iemand schaakmat zetten?", "antwoorden": ["Schaken", "Dammen", "Go", "Backgammon"], "juist": 0 },
+      { "vraag": "Hoeveel holes heeft een volledige golfbaan meestal?", "antwoorden": ["9", "12", "18", "24"], "juist": 2 },
+      { "vraag": "Welke vorm heeft een rugbybal?", "antwoorden": ["Rond", "Vierkant", "Driehoekig", "Ovaal"], "juist": 3 }
+    ],
+    [
+      { "vraag": "Hoeveel minuten duurt een voetbalwedstrijd zonder extra tijd en verlengingen?", "antwoorden": ["60", "80", "90", "120"], "juist": 2 },
+      { "vraag": "In welk land werden in 1896 de eerste moderne Olympische Spelen gehouden?", "antwoorden": ["Frankrijk", "Griekenland", "Engeland", "Italië"], "juist": 1 },
+      { "vraag": "Welke balsport speel je in een zwembad, met twee doelen?", "antwoorden": ["Waterpolo", "Handbal", "Korfbal", "Volleybal"], "juist": 0 },
+      { "vraag": "Hoeveel spelers van één ploeg staan er bij volleybal op het veld?", "antwoorden": ["4", "5", "6", "7"], "juist": 2 },
+      { "vraag": "Welke medaille krijgt de winnaar op de Olympische Spelen?", "antwoorden": ["Een zilveren medaille", "Een bronzen medaille", "Een beker", "Een gouden medaille"], "juist": 3 },
+      { "vraag": "In welke sport speel je met een stick en een puck?", "antwoorden": ["Hockey op gras", "IJshockey", "Curling", "Polo"], "juist": 1 },
+      { "vraag": "Welke kaart toont de scheidsrechter bij voetbal om een speler van het veld te sturen?", "antwoorden": ["Een gele kaart", "Een groene kaart", "Een rode kaart", "Een blauwe kaart"], "juist": 2 },
+      { "vraag": "Bij welke sport rol je een bal om kegels om te gooien?", "antwoorden": ["Bowling", "Biljart", "Petanque", "Curling"], "juist": 0 },
+      { "vraag": "Bij welke zwemslag lig je op je rug?", "antwoorden": ["Schoolslag", "Vlinderslag", "Borstcrawl", "Rugslag"], "juist": 3 },
+      { "vraag": "Met hoeveel ballen tegelijk speel je een gewone voetbalwedstrijd?", "antwoorden": ["1", "2", "3", "4"], "juist": 0 }
+    ]
+  ]
+}
