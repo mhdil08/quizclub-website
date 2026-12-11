@@ -66,7 +66,7 @@ export function controleerScores(lijst) {
 // de spelers spelen om de beurt: speler 1 beantwoordt de 10 vragen van ronde 1, dan speler 2, ...
 // daarna komt ronde 2. Een ronde die nog niet (volledig) gespeeld is, blijft null.
 
-// rondes = de rondes uit data/vragen.json (vragen.rondes)
+// rondes = de rondes van een quiz uit quizzen/, bv. quizzen/algemeen.json (vragen.rondes)
 // geeft een fout als de namen niet goed zijn (zie controleerNamen)
 export function nieuwSpel(namen, rondes) {
   let melding = controleerNamen(namen);

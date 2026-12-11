@@ -5,6 +5,7 @@ import fs from 'fs';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from './stats.js';
 import { bewaarScores } from './opslag.js';
 import { veilig } from './html.js';
+import { lijstQuizzen, leesQuiz } from './quizzen.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -147,9 +148,20 @@ const server = http.createServer(function (req, res) {
   } else if (url.pathname == '/quiz-pagina.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8' });
     res.end(fs.readFileSync('public/quiz-pagina.js'));
-  } else if (url.pathname == '/vragen.json') {
+  } else if (url.pathname == '/quizzen.json') {
+    // de lijst van de quizzen in quizzen/, voor de startpagina van /quiz
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(fs.readFileSync('data/vragen.json'));
+    res.end(JSON.stringify(lijstQuizzen('quizzen')));
+  } else if (url.pathname == '/quiz/vragen') {
+    // de vragen van één quiz: /quiz/vragen?naam=algemeen
+    let inhoud = leesQuiz('quizzen', url.searchParams.get('naam'));
+    if (inhoud == null) {
+      res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ fout: 'Deze quiz bestaat niet.' }));
+      return;
+    }
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+    res.end(inhoud);
   } else if (url.pathname == '/admin/publiceer') {
     console.log('publiceren');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });

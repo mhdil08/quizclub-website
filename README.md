@@ -62,8 +62,8 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 - `data/scores.json`: de scores van de laatste quizavond
 - `data/uitslagen.csv`: het archief, meer dan 2 000 regels
 - `public/style.css`: de opmaak
-- `quiz.js`, `public/quiz-pagina.js`, `opslag.js`, `html.js`: het quizspel
-- `data/vragen.json`: de vragen van het quizspel
+- `quiz.js`, `public/quiz-pagina.js`, `opslag.js`, `html.js`, `quizzen.js`: het quizspel
+- `quizzen/`: de quizzen van het quizspel, één bestand per quiz (bv. `quizzen/algemeen.json`)
 - `docs/beslissingen/`: de decision records
 - `AGENTS.md`: afspraken voor een agent
 - `mcp/` en `.mcp.json`: een MCP server met tools voor het archief. Installeren: `cd mcp`, `npm install`, `cd ..`. Testen zonder agent: `node mcp/probeer.js Emma`
@@ -83,11 +83,15 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 
 Een eenvoudig quizspel in de browser, voor meerdere spelers op één computer. Start de server met `npm start` en open http://localhost:3000/quiz (of klik op "Quiz" in het menu).
 
-De code: `quiz.js` (regels en spelverloop, getest in `tests/test.js`), `public/quiz-pagina.js` (de pagina), `opslag.js` (scores bewaren), `html.js` (tekst veilig in HTML).
+De code: `quiz.js` (regels en spelverloop, getest in `tests/test.js`), `public/quiz-pagina.js` (de pagina), `opslag.js` (scores bewaren), `html.js` (tekst veilig in HTML), `quizzen.js` (de lijst van de quizzen).
 
+- **Welke quiz:** op de startpagina van /quiz kies je eerst welke quiz je speelt. De lijst toont alle quizzen in de map `quizzen/`, alfabetisch.
 - **Wie speelt:** 1 tot 10 spelers. Je typt hun voornamen in bij de start.
 - **Hoe een ronde verloopt:** het spel heeft 2 rondes van 10 vragen (meerkeuze, 4 antwoorden). De spelers spelen om de beurt: de eerste speler beantwoordt de 10 vragen van ronde 1, dan de volgende speler, enzovoort. Daarna komt ronde 2. Een juist antwoord is 2 punten, een fout antwoord 0. Zo is een ronde altijd 0 tot en met 20 punten.
-- **De vragen** staan in `data/vragen.json`.
+- **De vragen:** elke quiz is een bestand in de map `quizzen/`, bijvoorbeeld `quizzen/algemeen.json`. De naam van de quiz is de bestandsnaam zonder `.json`.
+  - Een quizbestand heeft de vorm `{ "rondes": [ [...10 vragen...], [...10 vragen...] ] }`. Elke vraag is `{ "vraag": "...", "antwoorden": [4 antwoorden], "juist": 0 tot 3 }` (het nummer van het juiste antwoord, vanaf 0).
+  - Een nieuwe quiz toevoegen: kopieer `quizzen/algemeen.json` naar bv. `quizzen/sport.json` en verander de vragen. De server hoeft niet te herstarten.
+  - De naam bestaat alleen uit kleine letters, cijfers, `-` en `_` (bv. `sport`, `film-2024`). Een bestand met een andere naam (een hoofdletter, een spatie, een punt) of dat niet op `.json` eindigt, staat niet in de lijst.
 - **Hoe de scores op het scorebord komen:** na ronde 2 klik je op "Scores opslaan". De scores van deze quizavond vervangen dan `data/scores.json`, en de eerste pagina toont ze, met dezelfde regels als hierboven.
 - **Speciale gevallen:**
   - Een speler stopt: met de knop "Speler stopt" telt de ronde die hij niet (volledig) speelde niet mee: ze wordt een gemiste ronde (`null`), en die telt als 0.

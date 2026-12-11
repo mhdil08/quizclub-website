@@ -1,13 +1,15 @@
-// tests voor stats.js, quiz.js, opslag.js en html.js, zonder test framework
+// tests voor stats.js, quiz.js, opslag.js, html.js en quizzen.js, zonder test framework
 // de verwachte waarden komen uit de regels van de quiz in README.md
 // uitvoeren: node tests/test.js
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { fileURLToPath } from 'url';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from '../stats.js';
 import { controleerNamen, rondeScore, controleerScores, nieuwSpel, huidigeVraag, beantwoord, spelerStopt, uitslag } from '../quiz.js';
 import { bewaarScores } from '../opslag.js';
 import { veilig } from '../html.js';
+import { lijstQuizzen, leesQuiz, geldigeQuizNaam } from '../quizzen.js';
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -148,20 +150,47 @@ check('scores: 12.5 is fout', controleerScores([{ naam: 'A', r1: 12.5, r2: 10 }]
 check('scores: tekst "12" is fout', controleerScores([{ naam: 'A', r1: '12', r2: 10 }]) !== null, true);
 check('scores: ontbrekende ronde is fout', controleerScores([{ naam: 'A', r1: 10 }]) !== null, true);
 
-// data/vragen.json: 2 rondes van 10 vragen, elk 4 antwoorden en een geldig juist antwoord
-let vragen = JSON.parse(fs.readFileSync(new URL('../data/vragen.json', import.meta.url), 'utf8'));
-check('vragen.json: 2 rondes', vragen.rondes.length, 2);
-for (let r = 0; r < vragen.rondes.length; r++) {
-  let ronde = vragen.rondes[r];
-  check('vragen.json: ronde ' + (r + 1) + ' heeft 10 vragen', ronde.length, 10);
-  let fouten = 0;
-  for (let v of ronde) {
-    let goed = typeof v.vraag == 'string' && v.vraag != '' && Array.isArray(v.antwoorden) &&
-      v.antwoorden.length == 4 && Number.isInteger(v.juist) && v.juist >= 0 && v.juist <= 3;
-    if (!goed) fouten++;
+// elke quiz in quizzen/: 2 rondes van 10 vragen, elk 4 antwoorden en een geldig juist antwoord
+const quizMap = fileURLToPath(new URL('../quizzen/', import.meta.url));
+let alleQuizzen = lijstQuizzen(quizMap);
+check('quizzen/: algemeen staat in de lijst', alleQuizzen.includes('algemeen'), true);
+check('quizzen/: elk .json-bestand staat in de lijst', alleQuizzen.length, fs.readdirSync(quizMap).filter(b => b.endsWith('.json')).length);
+for (let quiz of alleQuizzen) {
+  let vragen = JSON.parse(leesQuiz(quizMap, quiz));
+  check(quiz + '.json: 2 rondes', vragen.rondes.length, 2);
+  for (let r = 0; r < vragen.rondes.length; r++) {
+    let ronde = vragen.rondes[r];
+    check(quiz + '.json: ronde ' + (r + 1) + ' heeft 10 vragen', ronde.length, 10);
+    let fouten = 0;
+    for (let v of ronde) {
+      let goed = typeof v.vraag == 'string' && v.vraag != '' && Array.isArray(v.antwoorden) &&
+        v.antwoorden.length == 4 && Number.isInteger(v.juist) && v.juist >= 0 && v.juist <= 3;
+      if (!goed) fouten++;
+    }
+    check(quiz + '.json: ronde ' + (r + 1) + ' elke vraag 4 antwoorden en een juist antwoord', fouten, 0);
   }
-  check('vragen.json: ronde ' + (r + 1) + ' elke vraag 4 antwoorden en een juist antwoord', fouten, 0);
 }
+
+// ---- de lijst van de quizzen (README.md, "Quizspel") ----
+// een eigen tijdelijke map met quizbestanden, zodat quizzen/ niet verandert
+let quizTestMap = fs.mkdtempSync(path.join(os.tmpdir(), 'quizzen-'));
+fs.writeFileSync(path.join(quizTestMap, 'sport.json'), '{"rondes":[]}');
+fs.writeFileSync(path.join(quizTestMap, 'algemeen.json'), '{"rondes":[[]]}');
+fs.writeFileSync(path.join(quizTestMap, 'notities.txt'), 'geen quiz');
+fs.writeFileSync(path.join(quizTestMap, 'Met Spatie.json'), '{}');
+check('quizlijst: alleen .json met een geldige naam, alfabetisch', JSON.stringify(lijstQuizzen(quizTestMap)), JSON.stringify(['algemeen', 'sport']));
+check('quizlijst: een quiz lezen geeft de inhoud van het bestand', leesQuiz(quizTestMap, 'sport'), '{"rondes":[]}');
+check('quizlijst: een quiz die niet bestaat geeft null', leesQuiz(quizTestMap, 'geschiedenis'), null);
+check('quizlijst: een .txt-bestand is geen quiz', leesQuiz(quizTestMap, 'notities'), null);
+check('quizlijst: ../ in de naam geeft null', leesQuiz(quizTestMap, '../package'), null);
+check('quizlijst: geen naam geeft null', leesQuiz(quizTestMap, null), null);
+check('quiznaam: algemeen is goed', geldigeQuizNaam('algemeen'), true);
+check('quiznaam: kleine letters, cijfers, - en _ zijn goed', geldigeQuizNaam('sport_2-b'), true);
+check('quiznaam: een punt is fout', geldigeQuizNaam('a.b'), false);
+check('quiznaam: / is fout', geldigeQuizNaam('a/b'), false);
+check('quiznaam: hoofdletters zijn fout', geldigeQuizNaam('Sport'), false);
+check('quiznaam: leeg is fout', geldigeQuizNaam(''), false);
+fs.rmSync(quizTestMap, { recursive: true });
 
 // ---- spelverloop (README.md, "Quizspel") ----
 // eigen testvragen: 2 rondes van 10, het juiste antwoord is altijd 0
