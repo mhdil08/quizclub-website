@@ -13,7 +13,7 @@ export function getTot(p) {
 }
 
 export function medaille(t) {
-  if (t > 35) {
+  if (t >= 35) {
     return 'goud';
   } else if (t >= 30) {
     return 'zilver';
@@ -27,7 +27,9 @@ export function winnaar(lijst) {
   let w = lijst[0];
   for (let i = 0; i < lijst.length; i++) {
     let x = lijst[i].r1 + lijst[i].r2;
-    if (x > w.r1 + w.r2) {
+    let tw = w.r1 + w.r2;
+    // bij een gelijk totaal wint de hoogste score in ronde 2
+    if (x > tw || (x == tw && lijst[i].r2 > w.r2)) {
       w = lijst[i];
     }
   }
@@ -49,5 +51,5 @@ export function gemiddelde(lijst) {
   for (let i = 0; i < lijst.length; i++) {
     s = s + lijst[i].r1 + lijst[i].r2;
   }
-  return s / 8;
+  return s / lijst.length;
 }

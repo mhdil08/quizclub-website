@@ -47,13 +47,13 @@ const server = http.createServer(function (req, res) {
       let p = data[i];
       let t = getTot(p);
       let kleur = t >= 20 ? 'groen' : 'rood';
-      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + p.r1 + '</td><td>' + p.r2 +
+      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + (p.r1 ?? 0) + '</td><td>' + (p.r2 ?? 0) +
         '</td><td>' + t + '</td><td>' + medaille(t) + '</td></tr>';
     }
     html += '</table>';
     let w = winnaar(data);
     html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
-    html += '<p>Geslaagd: ' + aantalGeslaagd(data) + ' van 8</p>';
+    html += '<p>Geslaagd: ' + aantalGeslaagd(data) + ' van ' + data.length + '</p>';
     html += '<p>Gemiddelde: ' + gemiddelde(data) + '</p>';
     // confetti voor de winnaar!!
     html += '<script src="/lib/confetti.js"></script><script>feestregen();</script>';
