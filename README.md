@@ -76,6 +76,20 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 - winnaar = hoogste totaal. Bij een gelijk totaal wint de hoogste score in ronde 2. Is dat ook gelijk, dan de eerste in de lijst
 - meest verbeterd: de speler met de grootste vooruitgang van ronde 1 naar ronde 2 (ronde 2 min ronde 1, een gemiste ronde telt als 0). Bij een gelijke vooruitgang is het de eerste in de lijst. Ging niemand vooruit, dan toont de pagina "Meest verbeterd: niemand" (zie `docs/beslissingen/0002-meest-verbeterd.md`)
 
+## Quizspel
+
+Een eenvoudig quizspel in de browser, voor meerdere spelers op één computer. Je opent het op http://localhost:3000/quiz.
+
+- **Wie speelt:** 1 tot 10 spelers. Je typt hun voornamen in bij de start.
+- **Hoe een ronde verloopt:** het spel heeft 2 rondes van 10 vragen (meerkeuze, 4 antwoorden). De spelers spelen om de beurt: de eerste speler beantwoordt de 10 vragen van ronde 1, dan de volgende speler, enzovoort. Daarna komt ronde 2. Een juist antwoord is 2 punten, een fout antwoord 0. Zo is een ronde altijd 0 tot en met 20 punten.
+- **De vragen** staan in `data/vragen.json`.
+- **Hoe de scores op het scorebord komen:** na ronde 2 klik je op "Scores opslaan". De scores van deze quizavond vervangen dan `data/scores.json`, en de eerste pagina toont ze, met dezelfde regels als hierboven.
+- **Speciale gevallen:**
+  - Een speler stopt: met de knop "Speler stopt" telt de ronde die hij niet (volledig) speelde niet mee: ze wordt een gemiste ronde (`null`), en die telt als 0.
+  - Een gelijke stand: de regels van het scorebord gelden (hoogste ronde 2, dan de eerste in de lijst).
+  - Een lege naam of twee keer dezelfde naam: het spel start niet en toont een melding.
+  - Een score buiten 0 tot 20, of geen enkele speler: de server bewaart niets en geeft een fout.
+
 ## Publiceren
 
 Ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. De code staat in `.env`.
