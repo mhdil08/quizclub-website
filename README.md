@@ -71,6 +71,7 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 - een gemiste ronde telt als 0, en de pagina toont een 0 (zie `docs/beslissingen/0001-gemiste-ronde.md`)
 - medailles: goud vanaf 35, zilver vanaf 30, brons vanaf 25
 - winnaar = hoogste totaal. Bij een gelijk totaal wint de hoogste score in ronde 2. Is dat ook gelijk, dan de eerste in de lijst
+- meest verbeterd: de speler met de grootste vooruitgang van ronde 1 naar ronde 2 (ronde 2 min ronde 1, een gemiste ronde telt als 0). Bij een gelijke vooruitgang is het de eerste in de lijst. Ging niemand vooruit, dan toont de pagina "Meest verbeterd: niemand" (zie `docs/beslissingen/0002-meest-verbeterd.md`)
 
 ## Publiceren
 
@@ -83,3 +84,4 @@ Ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. De co
 - De fouten in `medaille`, `winnaar` en `gemiddelde` zijn hersteld door een agent. Gecontroleerd: alle tests slagen, de pagina klopt (Milan goud, Sara 0, 7 van 10, gemiddelde 24.9), diff gelezen. "van 8" heb ik zelf aangepast.
 - `README.md`, `AGENTS.md` en `docs/beslissingen/0001-gemiste-ronde.md`: geschreven met hulp van een AI, elke regel zelf nagelezen en aangepast aan het project. De reden in het decision record heb ik zelf gekozen.
 - De commit "Move the data to data/ and update the README" is gemaakt door een agent (Claude Code). Gecontroleerd met `git show --stat`.
+- "Meest verbeterd" (`meestVerbeterd` in `stats.js`, de regel op `/` in `app.js`, 7 tests): plan, tests en code door een agent (Claude Code). De regel en het decision record schreef ik zelf. Gecontroleerd: alle tests slagen (25 OK), de pagina toont "Meest verbeterd: Emma (+6)", en ik las de diff.

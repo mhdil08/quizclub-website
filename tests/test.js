@@ -1,7 +1,7 @@
 // tests voor stats.js, zonder test framework
 // de verwachte waarden komen uit de regels van de quiz in README.md
 // uitvoeren: node tests/test.js
-import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde } from '../stats.js';
+import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from '../stats.js';
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -72,6 +72,43 @@ let lijst5 = [
   { naam: 'C', r1: 20, r2: 20 }, // 40
 ];
 check('gemiddelde van drie spelers', gemiddelde(lijst5), 30);
+
+// meest verbeterd: grootste vooruitgang van ronde 1 naar ronde 2 (ronde 2 min ronde 1)
+let lijst6 = [
+  { naam: 'A', r1: 10, r2: 12 }, // +2
+  { naam: 'B', r1: 9, r2: 15 },  // +6
+  { naam: 'C', r1: 15, r2: 14 }, // -1
+];
+check('meest verbeterd: naam', meestVerbeterd(lijst6).speler.naam, 'B');
+check('meest verbeterd: vooruitgang', meestVerbeterd(lijst6).vooruitgang, 6);
+
+// gelijke vooruitgang: de eerste in de lijst
+let lijst7 = [
+  { naam: 'A', r1: 10, r2: 11 }, // +1
+  { naam: 'B', r1: 8, r2: 12 },  // +4
+  { naam: 'C', r1: 5, r2: 9 },   // +4
+];
+check('meest verbeterd bij gelijke vooruitgang, eerste wint', meestVerbeterd(lijst7).speler.naam, 'B');
+
+// niemand ging vooruit: niemand
+let lijst8 = [
+  { naam: 'A', r1: 10, r2: 10 }, // 0
+  { naam: 'B', r1: 12, r2: 8 },  // -4
+];
+check('meest verbeterd: niemand ging vooruit', meestVerbeterd(lijst8), null);
+
+// een gemiste ronde telt als 0
+let lijst9 = [
+  { naam: 'A', r1: 10, r2: 13 },   // +3
+  { naam: 'Sara', r1: null, r2: 15 }, // 15 - 0 = +15
+];
+check('meest verbeterd met gemiste ronde 1', meestVerbeterd(lijst9).speler.naam, 'Sara');
+check('meest verbeterd met gemiste ronde 1: vooruitgang', meestVerbeterd(lijst9).vooruitgang, 15);
+let lijst10 = [
+  { naam: 'Sara', r1: 18, r2: null }, // 0 - 18 = -18
+  { naam: 'A', r1: 10, r2: 11 },      // +1
+];
+check('meest verbeterd met gemiste ronde 2', meestVerbeterd(lijst10).speler.naam, 'A');
 
 console.log('');
 console.log(geslaagd + ' OK, ' + mislukt + ' FOUT');

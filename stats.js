@@ -53,3 +53,17 @@ export function gemiddelde(lijst) {
   }
   return s / lijst.length;
 }
+
+// meest verbeterd: grootste vooruitgang (ronde 2 min ronde 1, gemiste ronde = 0)
+// bij gelijke vooruitgang de eerste in de lijst; ging niemand vooruit, dan null
+export function meestVerbeterd(lijst) {
+  let beste = null;
+  for (let i = 0; i < lijst.length; i++) {
+    let p = lijst[i];
+    let vooruitgang = (p.r2 ?? 0) - (p.r1 ?? 0);
+    if (vooruitgang > 0 && (beste == null || vooruitgang > beste.vooruitgang)) {
+      beste = { speler: p, vooruitgang: vooruitgang };
+    }
+  }
+  return beste;
+}
