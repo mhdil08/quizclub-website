@@ -1,0 +1,28 @@
+{
+  "rondes": [
+    [
+      { "vraag": "Hoeveel poten heeft een insect?", "antwoorden": ["4", "6", "8", "10"], "juist": 1 },
+      { "vraag": "Welk dier is het grootste dier dat ooit geleefd heeft?", "antwoorden": ["Olifant", "Potvis", "Blauwe vinvis", "Witte haai"], "juist": 2 },
+      { "vraag": "Hoe heet een jonge hond?", "antwoorden": ["Puppy", "Kitten", "Veulen", "Kalf"], "juist": 0 },
+      { "vraag": "Welk dier heeft de langste nek?", "antwoorden": ["Kameel", "Paard", "Struisvogel", "Giraf"], "juist": 3 },
+      { "vraag": "Wat eet een koala vooral?", "antwoorden": ["Bamboe", "Eucalyptusbladeren", "Gras", "Insecten"], "juist": 1 },
+      { "vraag": "Welk dier is een zoogdier?", "antwoorden": ["Dolfijn", "Haai", "Krokodil", "Pinguïn"], "juist": 0 },
+      { "vraag": "Hoe heet het huis van een bij?", "antwoorden": ["Nest", "Hol", "Korf", "Stal"], "juist": 2 },
+      { "vraag": "Welke vogel kan niet vliegen?", "antwoorden": ["Mus", "Meeuw", "Uil", "Struisvogel"], "juist": 3 },
+      { "vraag": "Waarmee ademt een vis?", "antwoorden": ["Longen", "Kieuwen", "Vinnen", "Schubben"], "juist": 1 },
+      { "vraag": "Welk dier wordt de koning van de dieren genoemd?", "antwoorden": ["Leeuw", "Tijger", "Olifant", "Beer"], "juist": 0 }
+    ],
+    [
+      { "vraag": "Wat wordt een rups later?", "antwoorden": ["Een kever", "Een spin", "Een vlinder", "Een mier"], "juist": 2 },
+      { "vraag": "Welk dier legt eieren?", "antwoorden": ["Kip", "Koe", "Varken", "Schaap"], "juist": 0 },
+      { "vraag": "Hoeveel poten heeft een spin?", "antwoorden": ["4", "6", "10", "8"], "juist": 3 },
+      { "vraag": "Welk dier heeft een slurf?", "antwoorden": ["Neushoorn", "Olifant", "Nijlpaard", "Giraf"], "juist": 1 },
+      { "vraag": "Hoe heet een jong paard?", "antwoorden": ["Lam", "Big", "Veulen", "Kuiken"], "juist": 2 },
+      { "vraag": "Welk dier draagt zijn huisje op zijn rug?", "antwoorden": ["Slak", "Mier", "Worm", "Vlieg"], "juist": 0 },
+      { "vraag": "In welk werelddeel leeft de kangoeroe in het wild?", "antwoorden": ["Afrika", "Azië", "Zuid-Amerika", "Australië"], "juist": 3 },
+      { "vraag": "Welk geluid maakt een koe?", "antwoorden": ["Blaffen", "Loeien", "Miauwen", "Hinniken"], "juist": 1 },
+      { "vraag": "Wat is een kikkervisje?", "antwoorden": ["Een kleine vis", "Een jonge kikker", "Een soort insect", "Een waterplant"], "juist": 1 },
+      { "vraag": "Welk dier slaapt in de winter een winterslaap?", "antwoorden": ["Egel", "Koe", "Paard", "Kip"], "juist": 0 }
+    ]
+  ]
+}
