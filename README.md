@@ -66,6 +66,7 @@ Elke test toont OK of FOUT. Onderaan staat het aantal.
 - `data/vragen.json`: de vragen van het quizspel
 - `docs/beslissingen/`: de decision records
 - `AGENTS.md`: afspraken voor een agent
+- `mcp/` en `.mcp.json`: een MCP server met tools voor het archief. Installeren: `cd mcp`, `npm install`, `cd ..`. Testen zonder agent: `node mcp/probeer.js Emma`
 
 ## Regels van de quiz
 
