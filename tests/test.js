@@ -1,9 +1,13 @@
-// tests voor stats.js en quiz.js, zonder test framework
+// tests voor stats.js, quiz.js, opslag.js en html.js, zonder test framework
 // de verwachte waarden komen uit de regels van de quiz in README.md
 // uitvoeren: node tests/test.js
 import fs from 'fs';
+import os from 'os';
+import path from 'path';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from '../stats.js';
 import { controleerNamen, rondeScore, controleerScores, nieuwSpel, huidigeVraag, beantwoord, spelerStopt, uitslag } from '../quiz.js';
+import { bewaarScores } from '../opslag.js';
+import { veilig } from '../html.js';
 
 let geslaagd = 0;
 let mislukt = 0;
@@ -236,6 +240,42 @@ let spel5 = nieuwSpel(['A', 'B', 'C'], testRondes);
 speelRonde(spel5, 9); speelRonde(spel5, 6); speelRonde(spel5, 6);   // ronde 1: 18, 12, 12
 speelRonde(spel5, 6); speelRonde(spel5, 9); speelRonde(spel5, 9);   // ronde 2: 12, 18, 18
 check('gelijke stand: hoogste ronde 2 wint, dan de eerste in de lijst', winnaar(uitslag(spel5)).naam, 'B');
+
+// ---- scores opslaan (README.md, "Quizspel") ----
+// op een tijdelijk bestand, nooit op data/scores.json
+let tijdelijkeMap = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-test-'));
+let tijdelijk = path.join(tijdelijkeMap, 'scores.json');
+let oudeInhoud = '[{"naam":"Oud","r1":1,"r2":2}]';
+
+// goede scores vervangen het bestand
+fs.writeFileSync(tijdelijk, oudeInhoud);
+let goed = [{ naam: 'Amira', r1: 20, r2: 10 }, { naam: 'Jonas', r1: 6, r2: null }];
+check('opslaan: goede scores geven geen melding', bewaarScores(goed, tijdelijk), null);
+check('opslaan: het bestand bevat de nieuwe scores', JSON.stringify(JSON.parse(fs.readFileSync(tijdelijk, 'utf8'))), JSON.stringify(goed));
+
+// alleen naam, r1 en r2 worden bewaard, de naam zonder spaties
+bewaarScores([{ naam: ' Sara ', r1: 18, r2: null, extra: 'x' }], tijdelijk);
+check('opslaan: alleen naam, r1 en r2, naam zonder spaties', JSON.stringify(JSON.parse(fs.readFileSync(tijdelijk, 'utf8'))),
+  JSON.stringify([{ naam: 'Sara', r1: 18, r2: null }]));
+
+// foute scores of geen enkele speler: niets bewaren en een fout geven
+let fouteLijsten = [
+  ['score 21', [{ naam: 'A', r1: 21, r2: 10 }]],
+  ['score -1', [{ naam: 'A', r1: 10, r2: -1 }]],
+  ['geen enkele speler', []],
+  ['geen lijst', { naam: 'A', r1: 10, r2: 10 }],
+];
+for (let [naam, lijst] of fouteLijsten) {
+  fs.writeFileSync(tijdelijk, oudeInhoud);
+  check('opslaan met ' + naam + ': een melding', bewaarScores(lijst, tijdelijk) !== null, true);
+  check('opslaan met ' + naam + ': bestand onveranderd', fs.readFileSync(tijdelijk, 'utf8'), oudeInhoud);
+}
+fs.rmSync(tijdelijkeMap, { recursive: true });
+
+// ---- namen veilig in de HTML ----
+check('veilig: <script> wordt gewone tekst', veilig('<script>alert(1)</script>'), '&lt;script&gt;alert(1)&lt;/script&gt;');
+check('veilig: & " en \' worden gewone tekst', veilig('Tom & "Jerry" \'x\''), 'Tom &amp; &quot;Jerry&quot; &#39;x&#39;');
+check('veilig: een gewone naam blijft hetzelfde', veilig('Amira'), 'Amira');
 
 console.log('');
 console.log(geslaagd + ' OK, ' + mislukt + ' FOUT');

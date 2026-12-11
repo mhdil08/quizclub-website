@@ -3,6 +3,8 @@
 import http from 'http';
 import fs from 'fs';
 import { getTot, medaille, winnaar, aantalGeslaagd, gemiddelde, meestVerbeterd } from './stats.js';
+import { bewaarScores } from './opslag.js';
+import { veilig } from './html.js';
 
 const SITE_CODE = process.env.SITE_CODE;
 if (!SITE_CODE) {
@@ -12,6 +14,36 @@ if (!SITE_CODE) {
 
 let data = JSON.parse(fs.readFileSync('data/scores.json', 'utf8'));
 console.log('data geladen', data.length);
+
+// POST /quiz/scores: de scores van het quizspel vervangen data/scores.json
+function ontvangScores(req, res) {
+  let body = '';
+  let teGroot = false;
+  req.on('data', function (stuk) {
+    body += stuk;
+    if (body.length > 10000) teGroot = true;
+  });
+  req.on('end', function () {
+    let melding = null;
+    if (teGroot) {
+      melding = 'Te veel gegevens.';
+    } else {
+      try {
+        melding = bewaarScores(JSON.parse(body), 'data/scores.json');
+      } catch (e) {
+        melding = 'Geen geldige JSON.';
+      }
+    }
+    res.writeHead(melding ? 400 : 200, { 'Content-Type': 'application/json; charset=utf-8' });
+    if (melding) {
+      res.end(JSON.stringify({ fout: melding }));
+      return;
+    }
+    // de eerste pagina toont meteen de nieuwe scores
+    data = JSON.parse(fs.readFileSync('data/scores.json', 'utf8'));
+    res.end(JSON.stringify({ ok: true }));
+  });
+}
 
 function leesArchief() {
   let tekst = fs.readFileSync('data/uitslagen.csv', 'utf8');
@@ -48,15 +80,15 @@ const server = http.createServer(function (req, res) {
       let p = data[i];
       let t = getTot(p);
       let kleur = t >= 20 ? 'groen' : 'rood';
-      html += '<tr class="' + kleur + '"><td>' + p.naam + '</td><td>' + (p.r1 ?? 0) + '</td><td>' + (p.r2 ?? 0) +
+      html += '<tr class="' + kleur + '"><td>' + veilig(p.naam) + '</td><td>' + (p.r1 ?? 0) + '</td><td>' + (p.r2 ?? 0) +
         '</td><td>' + t + '</td><td>' + medaille(t) + '</td></tr>';
     }
     html += '</table>';
     let w = winnaar(data);
-    html += '<p class="winnaar">Winnaar: ' + w.naam + ' (' + getTot(w) + ')</p>';
+    html += '<p class="winnaar">Winnaar: ' + veilig(w.naam) + ' (' + getTot(w) + ')</p>';
     let mv = meestVerbeterd(data);
     if (mv) {
-      html += '<p>Meest verbeterd: ' + mv.speler.naam + ' (+' + mv.vooruitgang + ')</p>';
+      html += '<p>Meest verbeterd: ' + veilig(mv.speler.naam) + ' (+' + mv.vooruitgang + ')</p>';
     } else {
       html += '<p>Meest verbeterd: niemand</p>';
     }
@@ -99,6 +131,8 @@ const server = http.createServer(function (req, res) {
     html += '</table>' + voet();
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     res.end(html);
+  } else if (url.pathname == '/quiz/scores' && req.method == 'POST') {
+    ontvangScores(req, res);
   } else if (url.pathname == '/admin/publiceer') {
     console.log('publiceren');
     res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
