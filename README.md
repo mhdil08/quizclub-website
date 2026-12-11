@@ -41,6 +41,8 @@ node --env-file=.env app.js
 
 Ga naar http://localhost:3000. Stoppen: Ctrl+C.
 
+`npm start` werkt nog niet: het script verwijst naar `start.js`, dat niet bestaat.
+
 ## Testen
 
 ```
@@ -79,3 +81,5 @@ Ga naar /admin/publiceer, dan gaat de uitslag naar de website van de club. De co
 - `stats.js`: de berekeningen zijn uit app.js verplaatst door een agent (Claude Code). Gecontroleerd: de pagina's gaven dezelfde cijfers als ervoor, diff gelezen.
 - `tests/test.js`: geschreven door een agent, met verwachte waarden uit de regels hierboven. Ik heb elke verwachte waarde nagekeken met de README.
 - De fouten in `medaille`, `winnaar` en `gemiddelde` zijn hersteld door een agent. Gecontroleerd: alle tests slagen, de pagina klopt (Milan goud, Sara 0, 7 van 10, gemiddelde 24.9), diff gelezen. "van 8" heb ik zelf aangepast.
+- `README.md`, `AGENTS.md` en `docs/beslissingen/0001-gemiste-ronde.md`: geschreven met hulp van een AI, elke regel zelf nagelezen en aangepast aan het project. De reden in het decision record heb ik zelf gekozen.
+- De commit "Move the data to data/ and update the README" is gemaakt door een agent (Claude Code). Gecontroleerd met `git show --stat`.

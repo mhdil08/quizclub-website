@@ -7,3 +7,4 @@
 - Een verwachte waarde in een test komt uit de regels in README.md, niet uit de code.
 - Lees .env niet, en zet nooit een code of wachtwoord in een bestand.
 - Voeg geen packages toe zonder het te vragen.
+- Maak zelf geen commit en push niet. De gebruiker leest eerst de diff en doet dat zelf.
