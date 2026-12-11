@@ -39,7 +39,7 @@ zet daarna de code van de club in .env, achter SITE_CODE= (de code staat in NOTE
 node --env-file=.env app.js
 ```
 
-ga dan naar http://localhost:8080
+ga dan naar http://localhost:3000 (de server luistert op poort 3000, zie `server.listen` in app.js). Je hebt Node.js 20.6 of nieuwer nodig voor `--env-file`.
 
 ## regels van de quiz
 
